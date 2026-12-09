@@ -1,4 +1,4 @@
-/* Preguntas Biblicas (app 1.0) - single screen (Home, By book, Question and Answer, Final score).
+/* Preguntas Biblicas (app 1.1) - single screen (Home, By book, Question and Answer, Final score).
    Spanish twin of the Bible Quiz apps: same logic, texts from the Preguntas Biblicas site.
    Routes in the address (#inicio, #livros, #quiz/geral, #quiz/at, #quiz/nt, #quiz/livro-40),
    so the Android Back button works inside the WebView.
@@ -506,7 +506,7 @@
   function textoIndicar() {
     return "Preguntas Bíblicas - Sabiduría y Conocimiento\n" +
       milhar(D.total) + " preguntas de los 66 libros de la Biblia, con pista y el versículo.\n" +
-      "Texto bíblico: Reina-Valera 1909 (dominio público).\n" +
+      "Texto bíblico: Reina-Valera 1909, ortografía actualizada (dominio público).\n" +
       "Gratis, sin anuncios, y funciona sin internet.\n\n" +
       "Descargue aquí:\n" +
       "Android (celular): " + LINK_ANDROID + "\n" +
