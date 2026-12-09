@@ -1,4 +1,4 @@
-/* Preguntas Biblicas (apps 1.0) - same look as the Bible Quiz apps and the Preguntas Biblicas site (comments removed). */
+/* Preguntas Biblicas (apps 1.1) - same look as the Bible Quiz apps and the Preguntas Biblicas site (comments removed). */
 :root {
   --topo: #2C3E50; --ouro: #F7DC6F; --topo-sub: #EAECEE;
   --cor: #6200EE; --cor-texto: #FFFFFF; --cor-hover: #4B00C2; --cor-forte: #3700B3;
@@ -299,3 +299,6 @@ main { flex: 1; width: 100%; max-width: 46rem; margin: 0 auto; padding: 18px 16p
   * { transition: none !important; }
   .botao:active, button:active, .modo:active { transform: none; }
 }
+/* 1.1 (09/12/2026), same as the site: "(ortografía actualizada)" made the edition line longer than a phone screen.
+   On phones it may wrap, but only between the two parts (each .junto stays whole). */
+@media (max-width: 480px) { .topo .edicao { white-space: normal; overflow: visible; text-overflow: clip; } }

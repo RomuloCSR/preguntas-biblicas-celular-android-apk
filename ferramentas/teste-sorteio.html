@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Preguntas Biblicas app Android 1.0: teste do sorteio sem repetir e do fluxo da tela (nao vai para os apps).
+<!-- Preguntas Biblicas app Android 1.1: teste do sorteio sem repetir e do fluxo da tela (nao vai para os apps).
      Copiado do teste do Bible Quiz. Abra no navegador (Edge ou Chrome). -->
 <html lang="es"><head><meta charset="utf-8"><title>Draw test</title></head>
 <body><pre id="r">running...</pre>
@@ -162,11 +162,11 @@
         var ind = fr.contentWindow.QuizIndicarTexto();
         ok(ind.indexOf("Descargue aquí:\nAndroid (celular): https://github.com/RomuloCSR/preguntas-biblicas-celular-android-apk\nWindows (computadora): https://github.com/RomuloCSR/preguntas-biblicas-windows-app\nLinux (computadora): https://github.com/RomuloCSR/preguntas-biblicas-linux-app\n\nJuegue en el sitio: https://www.biblialivre.app.br/preguntas-biblicas/\n") > 0 && !/\.apk|releases/.test(ind) && /PayPal: rocosari@gmail\.com$/.test(ind) && !/PIX/i.test(ind), "Recomendar la app: 3 links dos apps, site e PayPal, sem PIX e sem linha do .apk");
         var sob = fr.contentWindow.document.getElementById("sobre").innerHTML;
-        ok(sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-celular-android-apk"') > 0 && sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-celular-android-apk/issues"') > 0 && !/bible-quiz/.test(sob) && sob.indexOf('Versión de la app 1.0') > 0 && sob.indexOf('¿Encontró un error? Avise solo por GitHub, en la pestaña') >= 0 && !/PIX/i.test(sob), "Acerca de: GitHub e Issues de preguntas-biblicas-celular-android-apk, version 1.0, sem PIX");
+        ok(sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-celular-android-apk"') > 0 && sob.indexOf('href="https://github.com/RomuloCSR/preguntas-biblicas-celular-android-apk/issues"') > 0 && !/bible-quiz/.test(sob) && sob.indexOf('Versión de la app 1.1') > 0 && sob.indexOf('href="https://github.com/RomuloCSR/reina-valera-1909-ortografia-actualizada"') > 0 && fr.contentWindow.document.querySelector('.topo .edicao').textContent.indexOf('Texto bíblico: Reina-Valera 1909 (ortografía actualizada)') === 0 && sob.indexOf('¿Encontró un error? Avise solo por GitHub, en la pestaña') >= 0 && !/PIX/i.test(sob), "Acerca de: GitHub e Issues de preguntas-biblicas-celular-android-apk, version 1.1, texto RV1909 ortografia actualizada com link do projeto, sem PIX");
         var copia = fr.contentWindow.document.body.cloneNode(true);
         Array.prototype.forEach.call(copia.querySelectorAll(".verso, script"), function (el) { el.parentNode.removeChild(el); }); /* versiculos ficam como estao */
         var tela = copia.textContent + " " + ind;
-        var proib = /\b(ni[ñn]os?|ni[ñn]as?|ni[ñn]ez|infancia|vosotros|PIX|NVI|1960)\b|Reina-Valera(?! 1909)/i.exec(tela);
+        var proib = /\b(ni[ñn]os?|ni[ñn]as?|ni[ñn]ez|infancia|vosotros|PIX|NVI|1960)\b|Reina-Valera(?! 1909)(?!-1909-ortografia-actualizada)/i.exec(tela); /* 1.1: o nome do projeto RV1909 actualizada (link no Acerca de) e permitido */
         ok(!proib, "textos de tela: sem palavras proibidas" + (proib ? " (achou " + proib[0] + ")" : ""));
       } catch (e) { ok(false, "versiculos: erro: " + e.message); }
       fim();

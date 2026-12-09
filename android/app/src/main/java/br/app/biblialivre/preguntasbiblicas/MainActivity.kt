@@ -12,7 +12,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 
 /**
- * Preguntas Biblicas 1.0: one screen, a WebView that opens the quiz screen
+ * Preguntas Biblicas 1.1: one screen, a WebView that opens the quiz screen
  * (assets/ui/index.html, copied from app/ui at build time). No internet.
  * Same structure as the Bible Quiz and Quiz Biblico apps.
  * - JavaScript and DOM storage on (localStorage keeps the progress, the color and the mode).

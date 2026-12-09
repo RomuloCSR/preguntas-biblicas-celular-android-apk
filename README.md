@@ -44,7 +44,7 @@ Sí. Android muestra un aviso para toda app que no viene de Play Store. Si **Goo
 * Las preguntas salen **sin repetir**, y su progreso se guarda en el celular.
 * **4 colores** y modo **claro u oscuro**.
 * Botón **Recomendar la app** para enviarla por WhatsApp.
-* **Texto bíblico:** Reina-Valera 1909, una Biblia en español de dominio público.
+* **Texto bíblico:** Reina-Valera 1909 (ortografía actualizada), una Biblia en español de dominio público. Solo se actualizó la ortografía del texto de 1909 (por ejemplo, «fué» pasó a «fue»); las palabras y el sentido no cambiaron. Proyecto: [reina-valera-1909-ortografia-actualizada](https://github.com/RomuloCSR/reina-valera-1909-ortografia-actualizada).
 * **Gratis, sin anuncios, sin registro, sin recoger datos, y funciona sin internet.**
 
 ## Enlaces
@@ -68,9 +68,10 @@ Todo lo que la app necesita está en este repositorio; no se lee nada de otras c
 | `ui/` | la pantalla del juego (HTML, CSS y JavaScript); `ui/dados/perguntas.js` es generado, no lo edite a mano |
 | `android/` | el proyecto Android (Kotlin, WebView); `android/montar-apk.sh` construye y comprueba el APK |
 | `dados/preguntas-es/` | las preguntas, un archivo JSON por libro (01-GEN a 66-REV) |
-| `dados/site/` | `livros.js` (nombres de los libros) y `todas.js` (referencia y texto del versículo, Reina-Valera 1909), copiados del sitio |
+| `dados/site/` | `livros.js` (nombres de los libros) y `todas.js` (referencia y texto del versículo, Reina-Valera 1909 con ortografía actualizada), copiados del sitio |
+| `fontes/rv1909-actualizada/` | el texto Reina-Valera 1909 con ortografía actualizada (CC0), del proyecto [reina-valera-1909-ortografia-actualizada](https://github.com/RomuloCSR/reina-valera-1909-ortografia-actualizada); vea su `LEIA-ME.md` |
 | `ferramentas/gerar_dados.py` | genera `ui/dados/perguntas.js` a partir de `dados/` |
-| `ferramentas/conferir_dados.py` | compara `ui/dados/perguntas.js` campo por campo con `dados/` |
+| `ferramentas/conferir_dados.py` | compara `ui/dados/perguntas.js` campo por campo con `dados/`, y cada versículo con `fontes/rv1909-actualizada/` |
 | `ferramentas/gerar-icones.ps1` | genera los íconos de Android a partir de `ui/imagens/icone.png` |
 | `ferramentas/teste-sorteio.html` | prueba del sorteo de preguntas y del flujo de la pantalla (ábralo en un navegador) |
 
@@ -81,10 +82,10 @@ wsl -e sh -c "python3 -B ferramentas/gerar_dados.py && python3 -B ferramentas/co
 wsl -e bash android/montar-apk.sh
 ```
 
-La comprobación debe decir `RESULTADO: OK, iguais`. El APK va a `release-1.0\PreguntasBiblicas.apk` (fuera de git), firmado con la
+La comprobación debe decir `RESULTADO: OK, iguais`. El APK va a `release-1.1\PreguntasBiblicas.apk` (fuera de git), firmado con la
 clave debug del Android SDK de la máquina de compilación, y el script muestra la firma, los datos del paquete, los permisos y el SHA-256.
 
-ID de la app `br.app.biblialivre.preguntasbiblicas`, versión 1.0 (código 1), Android 7 o más nuevo, sin permisos.
+ID de la app `br.app.biblialivre.preguntasbiblicas`, versión 1.1 (código 2), Android 7 o más nuevo, sin permisos.
 
 ## Licencia
 

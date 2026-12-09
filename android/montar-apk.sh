@@ -1,5 +1,5 @@
 #!/bin/bash
-# Preguntas Biblicas for Android 1.0: builds the APK in WSL Ubuntu, in a copy at ~/kc-preguntas-biblicas-celular-android-apk
+# Preguntas Biblicas for Android 1.1: builds the APK in WSL Ubuntu, in a copy at ~/kc-preguntas-biblicas-celular-android-apk
 # (the build stays out of the Windows folder). Signing: the same way as Bible Quiz, Quiz Biblico and
 # Biblia Traduzida (default Android SDK debug key of this machine, in ~/.android).
 # The version (versionName/versionCode) is in android/app/build.gradle.kts.
@@ -9,7 +9,7 @@ set -euo pipefail
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"  # raiz deste repositorio, onde quer que esteja
 ORIGEM="$RAIZ"
 COPIA="$HOME/kc-preguntas-biblicas-celular-android-apk"
-SAIDA="$RAIZ/${1:-release-1.0}"
+SAIDA="$RAIZ/${1:-release-1.1}"
 NOME="${2:-PreguntasBiblicas.apk}"
 SDK="$HOME/android-sdk"
 
